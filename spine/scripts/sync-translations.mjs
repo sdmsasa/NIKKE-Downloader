@@ -161,7 +161,7 @@ const COMP_FILE_TO_MANUFACTURER = {
   'PILGRIM.md': 'pilgrim',
   'HERETIC.md': 'heretic',
   'ABNORMAL.md': 'abnormal',
-  'NPC.md': 'other',
+  'NPC.md': 'npc',
   'EXTRA.md': 'other'
 };
 
@@ -173,10 +173,10 @@ const SECTION_TO_MANUFACTURER = {
   '에덴': 'pilgrim',
   '헬레틱': 'heretic',
   '어브노멀': 'abnormal',
-  'NPC': 'other',
+  'NPC': 'npc',
   '기타': 'other',
   '엑스트라': 'other',
-  'V.T.C.': 'other'
+  'V.T.C.': 'npc'
 };
 
 function sanitizeName(str) {
@@ -190,19 +190,21 @@ function sanitizeName(str) {
 function getSourcePriority(sourceFile) {
   if (!sourceFile) return 0;
   const lower = sourceFile.toLowerCase();
-  // 엘리시온 > 미실리스 > 테트라 > 필그림 > 헬레틱 > 어브노멀 > 기타(NPC/EXTRA/META)
+  // 엘리시온 > 미실리스 > 테트라 > 필그림 > 헬레틱 > 어브노멀 > NPC > 기타(EXTRA/META)
   if (lower === 'elysion.md') return 20;
   if (lower === 'missilis.md') return 19;
   if (lower === 'tetra.md') return 18;
   if (lower === 'pilgrim.md') return 17;
   if (lower === 'heretic.md') return 16;
   if (lower === 'abnormal.md') return 15;
+  if (lower === 'npc.md') return 12;
   return 10;
 }
 
 function shouldUpdateManufacturer(currentMfg, newMfg) {
   if (!currentMfg) return true;
   if (currentMfg === 'other' && newMfg && newMfg !== 'other') return true;
+  if (currentMfg === 'npc' && newMfg && newMfg !== 'other' && newMfg !== 'npc') return true;
   return false;
 }
 
@@ -307,7 +309,7 @@ function run() {
         const [id, charName, altName, skinName, squad, _color, role] = cols;
         if (!id || id === '-') continue;
         const lowerId = id.toLowerCase();
-        const isNpc = compKey === 'other' || ['NPC', '기타', '엑스트라'].includes((role || '').trim());
+        const isNpc = compKey === 'npc' || compKey === 'other' || ['NPC', '기타', '엑스트라'].includes((role || '').trim());
 
         const cleanAlt = altName && altName !== '-' ? altName : '';
         const cleanSkin = skinName && skinName !== '-' ? skinName : '';
@@ -407,7 +409,7 @@ function run() {
         if (!id || id === '-') continue;
         const lowerId = id.toLowerCase();
 
-        const isNpc = currentManufacturer === 'other' || (role || '').trim() === 'NPC';
+        const isNpc = currentManufacturer === 'npc' || currentManufacturer === 'other' || (role || '').trim() === 'NPC';
         const cleanAlt = altName && altName !== '-' ? altName : '';
         const cleanSkin = skinName && skinName !== '-' ? skinName : '';
         const finalDisplayName =
@@ -574,7 +576,7 @@ function run() {
   }
 
   const sharedConflictIds = Object.keys(idManufacturersSet).filter((id) => {
-    const nonOtherMfgs = Array.from(idManufacturersSet[id]).filter((m) => m !== 'other');
+    const nonOtherMfgs = Array.from(idManufacturersSet[id]).filter((m) => m !== 'other' && m !== 'npc');
     return nonOtherMfgs.length > 1 && idDistinctNames[id] && idDistinctNames[id].size > 1;
   });
 
@@ -868,7 +870,7 @@ import iconUnknown from '../assets/corp/icn_corp_unknown.png';
 import { resolveCharacterIdKey, ID_TO_KOREAN } from './translations';
 
 // Auto-generated from Obsidian NIKKE Settings
-export type ManufacturerType = 'all' | 'elysion' | 'missilis' | 'tetra' | 'pilgrim' | 'heretic' | 'abnormal' | 'other';
+export type ManufacturerType = 'all' | 'elysion' | 'missilis' | 'tetra' | 'pilgrim' | 'heretic' | 'abnormal' | 'npc' | 'other';
 
 export interface ManufacturerInfo {
   id: ManufacturerType;
@@ -887,7 +889,8 @@ export const MANUFACTURERS: ManufacturerInfo[] = [
   { id: 'pilgrim', label: '필그림', enLabel: 'Pilgrim', color: 'text-purple-400', badgeBg: 'bg-purple-950/80 text-purple-300 border-purple-600/50', icon: iconPilgrim },
   { id: 'heretic', label: '헬레틱', enLabel: 'Heretic', color: 'text-red-400', badgeBg: 'bg-red-950/80 text-red-300 border-red-600/50', icon: iconHeretic },
   { id: 'abnormal', label: '어브노멀', enLabel: 'Abnormal', color: 'text-rose-400', badgeBg: 'bg-rose-950/80 text-rose-300 border-rose-600/50', icon: iconAbnormal },
-  { id: 'other', label: 'NPC', enLabel: 'NPC', color: 'text-neutral-400', badgeBg: 'bg-neutral-800 text-neutral-300 border-neutral-600/60', icon: iconUnknown }
+  { id: 'npc', label: 'NPC', enLabel: 'NPC', color: 'text-zinc-300', badgeBg: 'bg-zinc-800 text-zinc-200 border-zinc-600/60', icon: iconUnknown },
+  { id: 'other', label: '기타', enLabel: 'Other', color: 'text-neutral-400', badgeBg: 'bg-neutral-800 text-neutral-300 border-neutral-600/60', icon: iconUnknown }
 ];
 
 export const ID_TO_MANUFACTURER: Record<string, ManufacturerType> = {

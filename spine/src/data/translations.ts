@@ -985,7 +985,7 @@ export const ID_TO_KOREAN: Record<string, string> = {
   "c9041__닥터마리아": "닥터 마리아",
   "c9041": "닥터 마리아",
   "c966__라푼젤": "라푼젤: 퓨어 그레이스",
-  "c966": "라푼젤",
+  "c966": "라푼젤: 퓨어 그레이스",
   "c9029__라플라스": "라플라스",
   "c9029": "라플라스",
   "c990__라피": "라피",
@@ -1027,9 +1027,9 @@ export const ID_TO_KOREAN: Record<string, string> = {
   "c9045": "세피",
   "c9029__소녀": "소녀: 라플라스",
   "c9031__슈엔": "슈엔",
-  "c9031": "어린 슈엔",
+  "c9031": "슈엔",
   "c9013__스노우화이트": "스노우 화이트: 헤비암즈",
-  "c9013": "스노우 화이트",
+  "c9013": "스노우 화이트: 헤비암즈",
   "c853__아담": "아담",
   "c853": "아담",
   "c9031__어린슈엔": "어린 슈엔",
@@ -1045,7 +1045,7 @@ export const ID_TO_KOREAN: Record<string, string> = {
   "c960__프리시아": "프리시아",
   "c960": "프리시아",
   "c9020_01__프리시아": "프리시아: 성인",
-  "c9020_01": "프리시아",
+  "c9020_01": "프리시아: 성인",
   "c9020__프리시아": "프리시아: 프리티",
   "c9020": "프리시아: 프리티",
   "c941__피나": "피나",
@@ -1057,7 +1057,7 @@ export const ID_TO_KOREAN: Record<string, string> = {
   "c998__헤르민": "헤르민",
   "c998": "헤르민",
   "c965__홍련": "홍련: 흑영",
-  "c965": "홍련",
+  "c965": "홍련: 흑영",
   "c996__검은물을덮은소녀": "검은 물을 덮은 소녀",
   "c9014__검은헬레틱": "검은 헬레틱",
   "c9014": "검은 헬레틱",
@@ -12335,7 +12335,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "메카 시프티",
     "subInfo": "NPC",
     "color": "#4B64FF",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12344,7 +12344,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "메카미 시프티",
     "subInfo": "NPC",
     "color": "#9AD0FF",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12353,7 +12353,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "시프티",
     "subInfo": "NPC",
     "color": "#6EE7FF",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12361,7 +12361,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c907_01",
     "displayName": "시프티: Old",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "skin",
     "isNpc": true
   },
@@ -12370,7 +12370,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "에닉",
     "subInfo": "NPC · AI",
     "color": "#70E8F6",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12379,7 +12379,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "엔드리스",
     "subInfo": "NPC · AI",
     "color": "#7F7DA0",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12387,7 +12387,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c961",
     "displayName": "오스왈드",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12395,7 +12395,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c961_01",
     "displayName": "오스왈드",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12403,7 +12403,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c370",
     "displayName": "이터니티",
     "subInfo": "NPC · AI",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12412,7 +12412,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "잉크",
     "subInfo": "NPC · AI",
     "color": "#BBE274",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12421,7 +12421,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "도반",
     "subInfo": "NPC · 부사령관",
     "color": "#706D6B",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12430,7 +12430,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "버닝엄",
     "subInfo": "NPC · 부사령관",
     "color": "#C3B8B1",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12439,7 +12439,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "엔더슨",
     "subInfo": "NPC · 부사령관",
     "color": "#93847A",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12448,7 +12448,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "엔더슨",
     "subInfo": "NPC · 부사령관",
     "color": "#93847A",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12456,7 +12456,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9016",
     "displayName": "여사제",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12464,7 +12464,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9018",
     "displayName": "프린세스",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12472,7 +12472,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c991",
     "displayName": "D.E.E.P.",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12480,7 +12480,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9016",
     "displayName": "V.T.C. 고위 간부",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12488,7 +12488,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9016",
     "displayName": "V.T.C. 여사제",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12497,7 +12497,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "세실",
     "subInfo": "NPC",
     "color": "#A66EF6",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12506,7 +12506,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "요한",
     "subInfo": "NPC · 인헤르트",
     "color": "#CFCEDC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12515,7 +12515,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "파피용",
     "subInfo": "NPC",
     "color": "#F33388",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12523,7 +12523,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c482",
     "displayName": "로지",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12531,7 +12531,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9019",
     "displayName": "스톨 3세",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12539,7 +12539,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c940",
     "displayName": "엘리시온 하퍼",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12547,7 +12547,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c940",
     "displayName": "E.H.",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12556,7 +12556,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "나유타",
     "subInfo": "NPC · 파이오니아",
     "color": "#C8CEE0",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12564,7 +12564,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9002",
     "displayName": "노라",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12572,7 +12572,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9041",
     "displayName": "닥터 마리아",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12581,7 +12581,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "라푼젤: 퓨어 그레이스",
     "subInfo": "NPC · 갓데스",
     "color": "#F3DFBC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "alt",
     "isNpc": true
   },
@@ -12589,7 +12589,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9029",
     "displayName": "라플라스",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12597,7 +12597,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c990",
     "displayName": "라피",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12605,7 +12605,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c992",
     "displayName": "라피",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12613,7 +12613,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c915",
     "displayName": "랩칠리언",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12621,7 +12621,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c931",
     "displayName": "롬",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12630,7 +12630,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "리안",
     "subInfo": "NPC",
     "color": "#BE1D47",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12638,7 +12638,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9041",
     "displayName": "마리아 박사",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12646,7 +12646,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c013",
     "displayName": "마리아-n",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12654,7 +12654,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9001",
     "displayName": "마오",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12662,7 +12662,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9003",
     "displayName": "미세스 미스",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12670,7 +12670,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9045",
     "displayName": "세피",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12678,7 +12678,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9029",
     "displayName": "소녀: 라플라스",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "skin",
     "isNpc": true
   },
@@ -12686,7 +12686,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9031",
     "displayName": "슈엔",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12695,7 +12695,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "스노우 화이트: 헤비암즈",
     "subInfo": "NPC · 갓데스",
     "color": "#C9CEE1",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "alt",
     "isNpc": true
   },
@@ -12703,7 +12703,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c853",
     "displayName": "아담",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12711,7 +12711,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9031",
     "displayName": "어린 슈엔",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12719,7 +12719,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9029",
     "displayName": "왜소한 소녀",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12727,7 +12727,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9024",
     "displayName": "요요",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12735,7 +12735,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c922",
     "displayName": "진",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12743,7 +12743,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c931_01",
     "displayName": "콤",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12751,7 +12751,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c947",
     "displayName": "트리키 보이",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12759,7 +12759,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c960",
     "displayName": "프리시아",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12767,7 +12767,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9020_01",
     "displayName": "프리시아: 성인",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "skin",
     "isNpc": true
   },
@@ -12775,7 +12775,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9020",
     "displayName": "프리시아: 프리티",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "skin",
     "isNpc": true
   },
@@ -12783,7 +12783,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c941",
     "displayName": "피나",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12791,7 +12791,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c227",
     "displayName": "피노키오",
     "subInfo": "NPC · 파이오니아",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12799,7 +12799,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9023",
     "displayName": "한슨",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12807,7 +12807,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c998",
     "displayName": "헤르민",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12816,7 +12816,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "홍련: 흑영",
     "subInfo": "NPC · 갓데스",
     "color": "#BB0307",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "alt",
     "isNpc": true
   },
@@ -12824,7 +12824,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c996",
     "displayName": "검은 물을 덮은 소녀",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12832,7 +12832,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9014",
     "displayName": "검은 헬레틱",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12840,7 +12840,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c921",
     "displayName": "겐조",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12848,7 +12848,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9038",
     "displayName": "곰",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12856,7 +12856,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9038",
     "displayName": "곰⋯?",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12864,7 +12864,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c910",
     "displayName": "관리자 스윗 조니",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12872,7 +12872,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9000_05",
     "displayName": "꼼꼼이",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12880,7 +12880,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c983",
     "displayName": "나디아",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12888,7 +12888,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9006",
     "displayName": "데이파라",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12896,7 +12896,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9000_03",
     "displayName": "뚝딱이",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12904,7 +12904,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c924",
     "displayName": "라이온",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12912,7 +12912,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9011",
     "displayName": "레인",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12920,7 +12920,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c924",
     "displayName": "로열 여성",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12928,7 +12928,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c946",
     "displayName": "루루",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12936,7 +12936,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c970",
     "displayName": "루미",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12944,7 +12944,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9028",
     "displayName": "루크",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12952,7 +12952,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c948",
     "displayName": "리스",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12960,7 +12960,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c936",
     "displayName": "맥스",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12968,7 +12968,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9039",
     "displayName": "모나",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12976,7 +12976,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9040",
     "displayName": "모르가나",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12985,7 +12985,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "베아트리체",
     "subInfo": "NPC",
     "color": "#FBAEA6",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12993,7 +12993,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c933",
     "displayName": "볼트",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13001,7 +13001,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c932",
     "displayName": "볼트 주니어",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13009,7 +13009,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c937",
     "displayName": "부부",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13017,7 +13017,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c913",
     "displayName": "소녀",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13025,7 +13025,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c960",
     "displayName": "소녀: 프리시아",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "alt",
     "isNpc": true
   },
@@ -13034,7 +13034,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "숀",
     "subInfo": "NPC",
     "color": "#927F71",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13042,7 +13042,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c910",
     "displayName": "스윗 조니",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13050,7 +13050,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c910_01",
     "displayName": "스윗 조니 Ver.2.14",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13058,7 +13058,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c916",
     "displayName": "신입 지휘관",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13066,7 +13066,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9000_01",
     "displayName": "싹싹이",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13074,7 +13074,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c912",
     "displayName": "아나운서",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13083,7 +13083,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "안젤리나",
     "subInfo": "NPC",
     "color": "#CFD8E5",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13091,7 +13091,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9005_01",
     "displayName": "알파 프레데터",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13099,7 +13099,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9000",
     "displayName": "알프레드",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13107,7 +13107,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9026",
     "displayName": "에이미",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13115,7 +13115,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c255",
     "displayName": "엘리시온 미케닉",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13123,7 +13123,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c928",
     "displayName": "여신",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13131,7 +13131,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9000_07",
     "displayName": "유령",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13139,7 +13139,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9010",
     "displayName": "제인",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13148,7 +13148,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "조셉",
     "subInfo": "NPC",
     "color": "#92867C",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13156,7 +13156,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9015",
     "displayName": "중앙 정부 소대장",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13164,7 +13164,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9000_02",
     "displayName": "지글이",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13173,7 +13173,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "채드",
     "subInfo": "NPC",
     "color": "#918172",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13181,7 +13181,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c988",
     "displayName": "촌장",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13189,7 +13189,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c945",
     "displayName": "케이티",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13197,7 +13197,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c920",
     "displayName": "콘실리에리",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13205,7 +13205,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c931",
     "displayName": "콜렉터",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13213,7 +13213,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c952",
     "displayName": "클로이",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13221,7 +13221,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c975",
     "displayName": "티미",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13229,7 +13229,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9000_06",
     "displayName": "팔팔이",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13237,7 +13237,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9034",
     "displayName": "펭군 1호",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13245,7 +13245,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9035",
     "displayName": "펭군 2호",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13253,7 +13253,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9036",
     "displayName": "펭군 3호",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13261,7 +13261,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9037",
     "displayName": "펭군 4호",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13269,7 +13269,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9005",
     "displayName": "프레데터",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13277,7 +13277,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9028",
     "displayName": "호프",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13285,7 +13285,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c964",
     "displayName": "Product 12: 6000-D",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13293,7 +13293,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c962",
     "displayName": "Product 12: B-0006",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13301,7 +13301,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c963",
     "displayName": "Product 12: C-1002",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13309,7 +13309,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c984",
     "displayName": "Sound Only",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13317,7 +13317,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c976",
     "displayName": "T.Rony",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -13325,7 +13325,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c984_01",
     "displayName": "X",
     "subInfo": "NPC",
-    "manufacturer": "other",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
