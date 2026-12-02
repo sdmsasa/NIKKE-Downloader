@@ -13,6 +13,7 @@ export interface CharacterItem {
   subInfo?: string; // e.g. "필그림 · 갓데스"
   manufacturer?: string;
   variantType?: CharacterVariantType;
+  isNpc?: boolean;
   aliases?: string[];
   color?: string;
   isNew?: boolean;

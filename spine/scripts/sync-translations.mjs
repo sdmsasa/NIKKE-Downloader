@@ -140,14 +140,18 @@ function formatSubInfo(info) {
   };
 
   processInfo(info.company).forEach((c) => addItem(c));
-  processInfo(info.company2).forEach((c) => addItem(c));
   processInfo(info.squad, true).forEach((s) => addItem(s));
-  processInfo(info.squad2, true).forEach((s) => addItem(s));
-  processInfo(info.org).forEach((o) => addItem(o));
   processInfo(info.role).forEach((r) => addItem(r));
-  processInfo(info.other).forEach((o) => addItem(o));
 
   return totalItems.join(' · ');
+}
+
+function getVariantKind(lowerId, cleanAlt, cleanSkin, isNpc) {
+  if (cleanSkin || (!isNpc && /_\d+$/.test(lowerId) && !lowerId.endsWith('_00'))) {
+    return 'skin';
+  }
+  if (cleanAlt) return 'alt';
+  return 'base';
 }
 
 const COMP_FILE_TO_MANUFACTURER = {
@@ -214,6 +218,7 @@ function run() {
   const idToSubInfo = {};
   const idToColor = {};
   const idToVariant = {};
+  const idToNpc = {};
   const nameToKorean = {};
   const nameToSubInfo = {};
   const nameToColor = {};
@@ -251,6 +256,9 @@ function run() {
     if (shouldUpdateManufacturer(idToManufacturer[compositeKey], manufacturer)) {
       idToManufacturer[compositeKey] = manufacturer;
     }
+    if (idToNpc[compositeKey] === undefined || !isNpc) {
+      idToNpc[compositeKey] = Boolean(isNpc);
+    }
 
     const isSameCharacter = !existing || sanitizeName(existing.pureName) === sNew;
     if (isSameCharacter) {
@@ -268,21 +276,26 @@ function run() {
       if (shouldUpdateManufacturer(idToManufacturer[lowerId], manufacturer)) {
         idToManufacturer[lowerId] = manufacturer;
       }
+      if (idToNpc[lowerId] === undefined || !isNpc) {
+        idToNpc[lowerId] = Boolean(isNpc);
+      }
     } else if (newPriority > existing.priority) {
       idBaseInfo[lowerId] = { pureName, priority: newPriority };
       idToKorean[lowerId] = displayName;
       if (subInfo) idToSubInfo[lowerId] = subInfo;
       if (hexColor) idToColor[lowerId] = hexColor;
       if (manufacturer) idToManufacturer[lowerId] = manufacturer;
+      idToNpc[lowerId] = Boolean(isNpc);
     }
   };
 
-  // 1. Read company markdown files for company/squad/role subInfo and manufacturer
+  // 1. Read company markdown files (7-col: 공식 ID | 캐릭터 | 이격 | 스킨 | 스쿼드 | 색상 | 역할)
   const companyFiles = ['ELYSION.md', 'MISSILIS.md', 'TETRA.md', 'PILGRIM.md', 'HERETIC.md', 'ABNORMAL.md', 'NPC.md', 'EXTRA.md'];
   for (const compFile of companyFiles) {
     const filePath = findFile(settingsDir, compFile);
     if (!filePath || !fs.existsSync(filePath)) continue;
     const compKey = COMP_FILE_TO_MANUFACTURER[compFile] || 'other';
+    const company = compFile.replace('.md', '');
 
     const compContent = fs.readFileSync(filePath, 'utf8');
     const compLines = compContent.split('\n');
@@ -291,18 +304,10 @@ function run() {
       if (!trimmed.startsWith('|') || trimmed.includes('공식 ID') || trimmed.includes('---')) continue;
       const cols = trimmed.split('|').map(s => s.trim()).filter((_, i, arr) => i > 0 && i < arr.length - 1);
       if (cols.length >= 7) {
-        let id, charName, altName, skinName, squad, squad2, org, _color, roleOrOther, company, company2;
-        if (cols.length >= 10) {
-          [id, charName, altName, skinName, squad, squad2, org, _color, roleOrOther, company, company2] = cols;
-        } else {
-          [id, charName, altName, skinName, squad, _color, roleOrOther] = cols;
-          company = compFile.replace('.md', '');
-        }
+        const [id, charName, altName, skinName, squad, _color, role] = cols;
         if (!id || id === '-') continue;
         const lowerId = id.toLowerCase();
-        const isNpcOrExtra =
-          compKey === 'other' ||
-          (roleOrOther && ['NPC', '기타', '엑스트라'].includes(roleOrOther.trim()));
+        const isNpc = compKey === 'other' || ['NPC', '기타', '엑스트라'].includes((role || '').trim());
 
         const cleanAlt = altName && altName !== '-' ? altName : '';
         const cleanSkin = skinName && skinName !== '-' ? skinName : '';
@@ -311,30 +316,25 @@ function run() {
           alternate: cleanAlt,
           variant: cleanSkin
         }, charName);
-        const subInfo = formatSubInfo({ company, company2, squad, squad2, org, role: roleOrOther });
+        const subInfo = formatSubInfo({ company, squad, role });
         const hexColor = normalizeHexColor(_color);
-        if (hexColor) {
-          if (charName && charName !== '-' && !cleanAlt && !cleanSkin && !isNpcOrExtra) {
-            const lowerName = charName.toLowerCase();
-            if (!nameToColor[lowerName]) {
-              nameToColor[lowerName] = hexColor;
-            }
+        if (hexColor && charName && charName !== '-' && !cleanAlt && !cleanSkin && !isNpc) {
+          const lowerName = charName.toLowerCase();
+          if (!nameToColor[lowerName]) {
+            nameToColor[lowerName] = hexColor;
           }
         }
 
-        upsertIdRecord(lowerId, charName, displayName, subInfo, hexColor, compKey, compFile, isNpcOrExtra);
+        upsertIdRecord(lowerId, charName, displayName, subInfo, hexColor, compKey, compFile, isNpc);
+
+        const mdVariantType = getVariantKind(lowerId, cleanAlt, cleanSkin, isNpc);
+        if (!idToVariant[lowerId] || !isNpc) {
+          idToVariant[lowerId] = mdVariantType;
+        }
 
         // Record canonical Markdown character card entry (ordered & prioritized by source file)
         // Exclude mass-produced NPC variants like "마리아-102", "마리아-2"
         const isExcludedMariaVariant = /^마리아-\d+$/.test((charName || '').trim());
-        const mdVariantType =
-          !isNpcOrExtra && /_\d+$/.test(lowerId) && !lowerId.endsWith('_00')
-            ? 'skin'
-            : cleanSkin
-            ? 'skin'
-            : cleanAlt
-            ? 'alt'
-            : 'base';
         const mdKey = `${lowerId}__${sanitizeName(displayName)}`;
         const mdPriority = getSourcePriority(compFile);
         const existingMd = markdownCharMap.get(mdKey);
@@ -346,6 +346,7 @@ function run() {
             color: hexColor || undefined,
             manufacturer: compKey,
             variantType: mdVariantType,
+            isNpc: isNpc || undefined,
             priority: mdPriority
           });
         }
@@ -361,7 +362,7 @@ function run() {
     }
   }
 
-  // 2. Read CHARACTERS_META.md for comprehensive ID and English mappings
+  // 2. Read CHARACTERS_META.md (6-col: 공식 ID | 캐릭터명 | 이격 | 스킨명 | 역할 | 표시용 한글명)
   const metaPath = findFile(settingsDir, 'CHARACTERS_META.md');
   if (metaPath && fs.existsSync(metaPath)) {
     const content = fs.readFileSync(metaPath, 'utf8');
@@ -384,34 +385,29 @@ function run() {
         cols.forEach((col, idx) => {
           const c = col.replace(/\s+/g, '');
           if (c.includes('공식ID') || c === 'ID') colMap.id = idx;
-          else if (c.includes('식별자') || c.toLowerCase().includes('slug')) colMap.slug = idx;
           else if (c.includes('캐릭터명') || c === '캐릭터' || c === '이름') colMap.charName = idx;
-          else if (c.includes('스킨명') || c === '스킨') colMap.skinName = idx;
           else if (c.includes('이격')) colMap.altName = idx;
+          else if (c.includes('스킨명') || c === '스킨') colMap.skinName = idx;
           else if (c.includes('역할')) colMap.role = idx;
-          else if (c.includes('조회키')) colMap.krSearchKey = idx;
           else if (c.includes('한글명') || c.includes('표시용')) colMap.krDisplayName = idx;
         });
         continue;
       }
 
       if (cols.length >= 6) {
-        const getCol = (key) => (colMap && colMap[key] !== undefined && colMap[key] < cols.length ? cols[colMap[key]] : '');
-        const isSixCol = cols.length === 6;
-        const id = colMap ? getCol('id') : cols[0];
-        const slug = colMap ? getCol('slug') : (isSixCol ? '' : cols[1]);
-        const charName = colMap ? getCol('charName') : (isSixCol ? cols[1] : cols[2]);
-        const altName = colMap ? getCol('altName') : (isSixCol ? cols[2] : cols[4]);
-        const skinName = colMap ? getCol('skinName') : (isSixCol ? cols[3] : cols[3]);
-        const role = colMap ? getCol('role') : (isSixCol ? cols[4] : cols[5]);
-        const krDisplayName = colMap ? getCol('krDisplayName') : (isSixCol ? cols[5] : (cols.length >= 8 ? cols[7] : cols[6]));
-        const krSearchKey = colMap ? getCol('krSearchKey') : (isSixCol ? '' : (cols.length >= 8 ? cols[6] : slug));
+        const getCol = (key, fallbackIdx) =>
+          colMap && colMap[key] !== undefined && colMap[key] < cols.length ? cols[colMap[key]] : cols[fallbackIdx];
+        const id = getCol('id', 0);
+        const charName = getCol('charName', 1);
+        const altName = getCol('altName', 2);
+        const skinName = getCol('skinName', 3);
+        const role = getCol('role', 4);
+        const krDisplayName = getCol('krDisplayName', 5);
 
         if (!id || id === '-') continue;
         const lowerId = id.toLowerCase();
 
-        const isBase = role === 'Base';
-        const isNpcRow = currentManufacturer === 'other' || role === 'NPC';
+        const isNpc = currentManufacturer === 'other' || (role || '').trim() === 'NPC';
         const cleanAlt = altName && altName !== '-' ? altName : '';
         const cleanSkin = skinName && skinName !== '-' ? skinName : '';
         const finalDisplayName =
@@ -419,48 +415,18 @@ function run() {
             ? krDisplayName
             : formatCharacterDisplayName(
                 { name: charName, alternate: cleanAlt, variant: cleanSkin },
-                krSearchKey || charName
+                charName
               );
-        
-        const isSkinId = !isNpcRow && /_\d+$/.test(lowerId) && !lowerId.endsWith('_00');
-        if (role === 'Skin' || cleanSkin || isSkinId) {
-          idToVariant[lowerId] = 'skin';
-        } else if (role === '이격' || cleanAlt) {
-          idToVariant[lowerId] = 'alt';
-        } else {
-          idToVariant[lowerId] = 'base';
+
+        const variantType = getVariantKind(lowerId, cleanAlt, cleanSkin, isNpc);
+        const isBase = !isNpc && variantType === 'base';
+        if (!idToVariant[lowerId] || !isNpc) {
+          idToVariant[lowerId] = variantType;
         }
 
-        const subInfo = role && role !== '-' && role !== 'Base' ? role : undefined;
-        upsertIdRecord(lowerId, charName, finalDisplayName, subInfo, '', currentManufacturer, 'CHARACTERS_META.md', isNpcRow);
+        const subInfo = isNpc ? 'NPC' : undefined;
+        upsertIdRecord(lowerId, charName, finalDisplayName, subInfo, '', currentManufacturer, 'CHARACTERS_META.md', isNpc);
 
-        if (slug && slug !== '-') {
-          const slugLower = slug.toLowerCase();
-          const noUnderscore = slug.replace(/_/g, ' ').toLowerCase();
-
-          if (!nameToKorean[slugLower] || !isNpcRow) {
-            nameToKorean[slugLower] = finalDisplayName;
-          }
-          if (!nameToKorean[noUnderscore] || !isNpcRow) {
-            nameToKorean[noUnderscore] = finalDisplayName;
-          }
-
-          if (shouldUpdateManufacturer(nameToManufacturer[slugLower], currentManufacturer)) {
-            nameToManufacturer[slugLower] = currentManufacturer;
-          }
-          if (shouldUpdateManufacturer(nameToManufacturer[noUnderscore], currentManufacturer)) {
-            nameToManufacturer[noUnderscore] = currentManufacturer;
-          }
-
-          if (subInfo) {
-            if (shouldUpdateSubInfo(nameToSubInfo[slugLower], subInfo, isNpcRow)) {
-              nameToSubInfo[slugLower] = subInfo;
-            }
-            if (shouldUpdateSubInfo(nameToSubInfo[noUnderscore], subInfo, isNpcRow)) {
-              nameToSubInfo[noUnderscore] = subInfo;
-            }
-          }
-        }
         if (charName && charName !== '-') {
           const charLower = charName.toLowerCase();
           if (!nameToKorean[charLower] || isBase) {
@@ -643,6 +609,11 @@ function run() {
     .map(([k, v]) => `  "${k}": "${v}"`)
     .join(',\n');
 
+  const idNpcEntries = Object.entries(idToNpc)
+    .filter(([, v]) => v)
+    .map(([k]) => `  "${k}": true`)
+    .join(',\n');
+
   const translationsOutput = `// Auto-generated Korean name & metadata mappings from Obsidian NIKKE Settings
 export const ID_TO_KOREAN: Record<string, string> = {
 ${idEntries}
@@ -674,6 +645,10 @@ export const ID_TO_VARIANT: Record<string, CharacterVariantKind> = {
 ${idVariantEntries}
 };
 
+export const ID_TO_NPC: Record<string, boolean> = {
+${idNpcEntries}
+};
+
 export interface MarkdownCharacterEntry {
   id: string;
   displayName: string;
@@ -681,6 +656,7 @@ export interface MarkdownCharacterEntry {
   color?: string;
   manufacturer: string;
   variantType: CharacterVariantKind;
+  isNpc?: boolean;
 }
 
 export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = ${JSON.stringify(markdownCharacters, null, 2)};
@@ -831,12 +807,25 @@ export function getCharacterColor(id?: string, name?: string): string | undefine
   return undefined;
 }
 
+export function isCharacterNpc(id?: string, name?: string): boolean {
+  const key = resolveCharacterIdKey(id, name);
+  if (key && ID_TO_NPC[key] !== undefined) return ID_TO_NPC[key];
+  if (id) {
+    const cleanId = id.toLowerCase().trim();
+    const baseId = cleanId.split('_')[0];
+    if (ID_TO_NPC[cleanId] !== undefined) return ID_TO_NPC[cleanId];
+    if (ID_TO_NPC[baseId] !== undefined) return ID_TO_NPC[baseId];
+    if (cleanId.startsWith('c9')) return true;
+  }
+  return false;
+}
+
 export function getCharacterVariantType(id?: string, name?: string): CharacterVariantKind {
   if (id) {
     const cleanId = id.toLowerCase().trim();
     const baseId = cleanId.split('_')[0];
     if (ID_TO_VARIANT[cleanId]) return ID_TO_VARIANT[cleanId];
-    if (!cleanId.startsWith('c9') && /_\\d+$/.test(cleanId) && !cleanId.endsWith('_00')) {
+    if (!isCharacterNpc(id, name) && /_\\d+$/.test(cleanId) && !cleanId.endsWith('_00')) {
       return 'skin';
     }
     if (name && name.includes(' - ')) {

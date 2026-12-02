@@ -1,12 +1,12 @@
 import type { CharacterItem, BurstItem, MonsterItem, FavoriteItem, EventSceneItem, CharacterPose } from '../types';
-import { getKoreanName, getCharacterSubInfo, getCharacterColor, getCharacterVariantType, MARKDOWN_CHARACTERS } from '../data/translations';
+import { getKoreanName, getCharacterSubInfo, getCharacterColor, getCharacterVariantType, isCharacterNpc, MARKDOWN_CHARACTERS } from '../data/translations';
 import { getCharacterManufacturer } from '../data/manufacturers';
 import characterPosesData from '../data/characterPoses.json';
 
 // 외부 NKAS Spine 에셋 CDN 호스트 주소 (서드파티 도메인이므로 유지)
 const SPINE_BASE = 'https://nkas-l2d.pages.dev';
 const MAIN_BASE = 'https://nkas.pages.dev';
-const CACHE_KEY = 'nikke_cached_nkas_data_v8';
+const CACHE_KEY = 'nikke_cached_nkas_data_v9';
 
 export interface FetchedData {
   characters: CharacterItem[];
@@ -160,7 +160,8 @@ async function fetchFreshNKASData(forceRefresh: boolean = false): Promise<Fetche
     if (!resolved) continue;
 
     coveredSpineIds.add(resolved.id.toLowerCase());
-    const poses = posesMap[resolved.id] || (resolved.id.startsWith('c9') ? ['idle'] : ['idle', 'aim', 'cover']);
+    const isNpc = Boolean(mdEntry.isNpc);
+    const poses = posesMap[resolved.id] || (isNpc || resolved.id.startsWith('c9') ? ['idle'] : ['idle', 'aim', 'cover']);
     characters.push({
       id: resolved.id,
       uid: `${resolved.id}__${mdEntry.displayName}`,
@@ -170,6 +171,7 @@ async function fetchFreshNKASData(forceRefresh: boolean = false): Promise<Fetche
       subInfo: mdEntry.subInfo,
       manufacturer: mdEntry.manufacturer,
       variantType: mdEntry.variantType,
+      isNpc: mdEntry.isNpc,
       color: mdEntry.color || colorsRes[resolved.name] || colorsRes[resolved.id],
       isNew: newIds.has(resolved.id),
       poses: poses as CharacterPose[],
@@ -180,10 +182,11 @@ async function fetchFreshNKASData(forceRefresh: boolean = false): Promise<Fetche
   for (const [id, name] of spineEntries) {
     if (coveredSpineIds.has(id.toLowerCase())) continue;
     const isNew = newIds.has(id);
+    const isNpc = isCharacterNpc(id, name);
     const krName = getKoreanName(name, id);
     const subInfo = getCharacterSubInfo(id, name);
     const displayName = krName || name;
-    const poses = posesMap[id] || (id.startsWith('c9') ? ['idle'] : ['idle', 'aim', 'cover']);
+    const poses = posesMap[id] || (isNpc ? ['idle'] : ['idle', 'aim', 'cover']);
     characters.push({
       id,
       uid: id,
@@ -193,6 +196,7 @@ async function fetchFreshNKASData(forceRefresh: boolean = false): Promise<Fetche
       subInfo,
       manufacturer: getCharacterManufacturer(id, name),
       variantType: getCharacterVariantType(id, name),
+      isNpc: isNpc || undefined,
       isNew,
       poses: poses as CharacterPose[],
       color: getCharacterColor(id, name) || colorsRes[name] || colorsRes[id],
