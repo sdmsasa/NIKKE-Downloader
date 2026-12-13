@@ -162,7 +162,7 @@ const COMP_FILE_TO_MANUFACTURER = {
   'HERETIC.md': 'heretic',
   'ABNORMAL.md': 'abnormal',
   'NPC.md': 'npc',
-  'EXTRA.md': 'other'
+  'EXTRA.md': 'npc'
 };
 
 const SECTION_TO_MANUFACTURER = {
@@ -174,8 +174,8 @@ const SECTION_TO_MANUFACTURER = {
   '헬레틱': 'heretic',
   '어브노멀': 'abnormal',
   'NPC': 'npc',
-  '기타': 'other',
-  '엑스트라': 'other',
+  '기타': 'npc',
+  '엑스트라': 'npc',
   'V.T.C.': 'npc'
 };
 
@@ -190,7 +190,7 @@ function sanitizeName(str) {
 function getSourcePriority(sourceFile) {
   if (!sourceFile) return 0;
   const lower = sourceFile.toLowerCase();
-  // 엘리시온 > 미실리스 > 테트라 > 필그림 > 헬레틱 > 어브노멀 > NPC > 기타(EXTRA/META)
+  // 엘리시온 > 미실리스 > 테트라 > 필그림 > 헬레틱 > 어브노멀 > NPC/기타(NPC/EXTRA/META)
   if (lower === 'elysion.md') return 20;
   if (lower === 'missilis.md') return 19;
   if (lower === 'tetra.md') return 18;
@@ -203,8 +203,7 @@ function getSourcePriority(sourceFile) {
 
 function shouldUpdateManufacturer(currentMfg, newMfg) {
   if (!currentMfg) return true;
-  if (currentMfg === 'other' && newMfg && newMfg !== 'other') return true;
-  if (currentMfg === 'npc' && newMfg && newMfg !== 'other' && newMfg !== 'npc') return true;
+  if (currentMfg === 'npc' && newMfg && newMfg !== 'npc') return true;
   return false;
 }
 
@@ -296,7 +295,7 @@ function run() {
   for (const compFile of companyFiles) {
     const filePath = findFile(settingsDir, compFile);
     if (!filePath || !fs.existsSync(filePath)) continue;
-    const compKey = COMP_FILE_TO_MANUFACTURER[compFile] || 'other';
+    const compKey = COMP_FILE_TO_MANUFACTURER[compFile] || 'npc';
     const company = compFile.replace('.md', '');
 
     const compContent = fs.readFileSync(filePath, 'utf8');
@@ -309,7 +308,7 @@ function run() {
         const [id, charName, altName, skinName, squad, _color, role] = cols;
         if (!id || id === '-') continue;
         const lowerId = id.toLowerCase();
-        const isNpc = compKey === 'npc' || compKey === 'other' || ['NPC', '기타', '엑스트라'].includes((role || '').trim());
+        const isNpc = compKey === 'npc' || ['NPC', '기타', '엑스트라'].includes((role || '').trim());
 
         const cleanAlt = altName && altName !== '-' ? altName : '';
         const cleanSkin = skinName && skinName !== '-' ? skinName : '';
@@ -369,14 +368,14 @@ function run() {
   if (metaPath && fs.existsSync(metaPath)) {
     const content = fs.readFileSync(metaPath, 'utf8');
     const lines = content.split('\n');
-    let currentManufacturer = 'other';
+    let currentManufacturer = 'npc';
     let colMap = null;
 
     for (const line of lines) {
       const trimmed = line.trim();
       if (trimmed.startsWith('## ')) {
         const secName = trimmed.replace(/^##\s+/, '').trim();
-        currentManufacturer = SECTION_TO_MANUFACTURER[secName] || 'other';
+        currentManufacturer = SECTION_TO_MANUFACTURER[secName] || 'npc';
         continue;
       }
       if (!trimmed.startsWith('|') || trimmed.includes('---')) continue;
@@ -409,7 +408,7 @@ function run() {
         if (!id || id === '-') continue;
         const lowerId = id.toLowerCase();
 
-        const isNpc = currentManufacturer === 'npc' || currentManufacturer === 'other' || (role || '').trim() === 'NPC';
+        const isNpc = currentManufacturer === 'npc' || (role || '').trim() === 'NPC';
         const cleanAlt = altName && altName !== '-' ? altName : '';
         const cleanSkin = skinName && skinName !== '-' ? skinName : '';
         const finalDisplayName =
@@ -560,7 +559,7 @@ function run() {
           const [_, key, val] = match;
           const lowerKey = key.toLowerCase();
           if (!idToManufacturer[lowerKey]) {
-            idToManufacturer[lowerKey] = val;
+            idToManufacturer[lowerKey] = val === 'other' ? 'npc' : val;
           }
         }
       }
@@ -568,7 +567,7 @@ function run() {
         while ((match = kvRegex.exec(line)) !== null) {
           const [_, key, val] = match;
           if (!nameToManufacturer[key.toLowerCase()]) {
-            nameToManufacturer[key.toLowerCase()] = val;
+            nameToManufacturer[key.toLowerCase()] = val === 'other' ? 'npc' : val;
           }
         }
       }
@@ -576,7 +575,7 @@ function run() {
   }
 
   const sharedConflictIds = Object.keys(idManufacturersSet).filter((id) => {
-    const nonOtherMfgs = Array.from(idManufacturersSet[id]).filter((m) => m !== 'other' && m !== 'npc');
+    const nonOtherMfgs = Array.from(idManufacturersSet[id]).filter((m) => m !== 'npc');
     return nonOtherMfgs.length > 1 && idDistinctNames[id] && idDistinctNames[id].size > 1;
   });
 
@@ -870,7 +869,7 @@ import iconUnknown from '../assets/corp/icn_corp_unknown.png';
 import { resolveCharacterIdKey, ID_TO_KOREAN } from './translations';
 
 // Auto-generated from Obsidian NIKKE Settings
-export type ManufacturerType = 'all' | 'elysion' | 'missilis' | 'tetra' | 'pilgrim' | 'heretic' | 'abnormal' | 'npc' | 'other';
+export type ManufacturerType = 'all' | 'elysion' | 'missilis' | 'tetra' | 'pilgrim' | 'heretic' | 'abnormal' | 'npc';
 
 export interface ManufacturerInfo {
   id: ManufacturerType;
@@ -889,8 +888,7 @@ export const MANUFACTURERS: ManufacturerInfo[] = [
   { id: 'pilgrim', label: '필그림', enLabel: 'Pilgrim', color: 'text-purple-400', badgeBg: 'bg-purple-950/80 text-purple-300 border-purple-600/50', icon: iconPilgrim },
   { id: 'heretic', label: '헬레틱', enLabel: 'Heretic', color: 'text-red-400', badgeBg: 'bg-red-950/80 text-red-300 border-red-600/50', icon: iconHeretic },
   { id: 'abnormal', label: '어브노멀', enLabel: 'Abnormal', color: 'text-rose-400', badgeBg: 'bg-rose-950/80 text-rose-300 border-rose-600/50', icon: iconAbnormal },
-  { id: 'npc', label: 'NPC', enLabel: 'NPC', color: 'text-zinc-300', badgeBg: 'bg-zinc-800 text-zinc-200 border-zinc-600/60', icon: iconUnknown },
-  { id: 'other', label: '기타', enLabel: 'Other', color: 'text-neutral-400', badgeBg: 'bg-neutral-800 text-neutral-300 border-neutral-600/60', icon: iconUnknown }
+  { id: 'npc', label: 'NPC', enLabel: 'NPC', color: 'text-zinc-300', badgeBg: 'bg-zinc-800 text-zinc-200 border-zinc-600/60', icon: iconUnknown }
 ];
 
 export const ID_TO_MANUFACTURER: Record<string, ManufacturerType> = {
@@ -927,7 +925,7 @@ export function getCharacterManufacturer(id: string, name?: string): Manufacture
   // 3. Fallback: Collab pattern c8xx (only when not explicitly mapped by ID or Name)
   if (/^c8\\d{2}/.test(cleanId)) return 'abnormal';
 
-  return 'other';
+  return 'npc';
 }
 `;
 

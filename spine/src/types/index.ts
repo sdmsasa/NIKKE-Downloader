@@ -128,7 +128,7 @@ export interface DownloadOptions {
 export interface FilterState {
   category: AssetCategory;
   search: string;
-  manufacturer: 'all' | 'elysion' | 'missilis' | 'tetra' | 'pilgrim' | 'heretic' | 'abnormal' | 'npc' | 'other';
+  manufacturer: 'all' | 'elysion' | 'missilis' | 'tetra' | 'pilgrim' | 'heretic' | 'abnormal' | 'npc';
   variantTypes?: CharacterVariantType[];
   onlyNew: boolean;
   onlySelected: boolean;
