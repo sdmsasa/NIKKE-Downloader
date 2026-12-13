@@ -604,8 +604,8 @@ export const ID_TO_KOREAN: Record<string, string> = {
   "c382_01": "레오나: 주 키퍼",
   "c902__머스탱": "머스탱",
   "c902": "머스탱",
-  "c902_01__머스탱": "머스탱",
-  "c902_01": "머스탱",
+  "c902_01__머스탱": "머스탱: CN",
+  "c902_01": "머스탱: CN",
   "c9022__머스탱": "머스탱",
   "c9022": "머스탱",
   "c600__민트": "민트",
@@ -661,7 +661,7 @@ export const ID_TO_KOREAN: Record<string, string> = {
   "c474__도로시": "도로시",
   "c474": "도로시",
   "c942__지휘관": "지휘관",
-  "c942": "지휘관",
+  "c942": "엔더슨",
   "c942_01__엔더슨": "엔더슨",
   "c942_01": "엔더슨",
   "c943__릴리바이스": "릴리바이스",
@@ -788,7 +788,7 @@ export const ID_TO_KOREAN: Record<string, string> = {
   "c563__바하무트": "바하무트",
   "c563": "바하무트",
   "c992__뷰티": "뷰티",
-  "c992": "뷰티",
+  "c992": "온리 원",
   "c992__온리원": "온리 원",
   "c996__레비": "레비",
   "c996": "레비",
@@ -971,7 +971,7 @@ export const ID_TO_KOREAN: Record<string, string> = {
   "c991__deep": "D.E.E.P.",
   "c991": "D.E.E.P.",
   "c9016__여사제": "여사제",
-  "c9016": "여사제",
+  "c9016": "V.T.C. 여사제",
   "c9016__vtc고위간부": "V.T.C. 고위 간부",
   "c9016__vtc여사제": "V.T.C. 여사제",
   "c9018__프린세스": "프린세스",
@@ -985,7 +985,7 @@ export const ID_TO_KOREAN: Record<string, string> = {
   "c482__로지": "로지",
   "c482": "로지",
   "c940__엘리시온하퍼": "엘리시온 하퍼",
-  "c940": "엘리시온 하퍼",
+  "c940": "E.H.",
   "c940__eh": "E.H.",
   "c9019__스톨3세": "스톨 3세",
   "c9019": "스톨 3세",
@@ -1005,19 +1005,19 @@ export const ID_TO_KOREAN: Record<string, string> = {
   "c922__진": "진",
   "c922": "진",
   "c931__롬": "롬",
-  "c931": "롬",
+  "c931": "콜렉터",
   "c931_01__콤": "콤",
   "c931_01": "콤",
   "c941__피나": "피나",
-  "c941": "피나",
+  "c941": "마오",
   "c947__트리키보이": "트리키 보이",
-  "c947": "트리키 보이",
+  "c947": "남성 시민 기본",
   "c960__프리시아": "프리시아",
   "c960": "프리시아",
-  "c965__홍련": "홍련: 흑영",
-  "c965": "홍련: 흑영",
-  "c966__라푼젤": "라푼젤: 퓨어 그레이스",
-  "c966": "라푼젤: 퓨어 그레이스",
+  "c965__홍련": "홍련",
+  "c965": "홍련",
+  "c966__라푼젤": "라푼젤",
+  "c966": "라푼젤",
   "c990__라피": "라피",
   "c990": "라피",
   "c992__라피": "라피",
@@ -1031,12 +1031,12 @@ export const ID_TO_KOREAN: Record<string, string> = {
   "c9003": "미세스 미스",
   "c9008__나유타": "나유타",
   "c9008": "나유타",
-  "c9013__스노우화이트": "스노우 화이트: 헤비암즈",
-  "c9013": "스노우 화이트: 헤비암즈",
+  "c9013__스노우화이트": "스노우 화이트",
+  "c9013": "스노우 화이트",
   "c9020__프리시아": "프리시아: 프리티",
   "c9020": "프리시아: 프리티",
-  "c9020_01__프리시아": "프리시아: 성인",
-  "c9020_01": "프리시아: 성인",
+  "c9020_01__프리시아": "프리시아",
+  "c9020_01": "프리시아",
   "c9023__한슨": "한슨",
   "c9023": "한슨",
   "c9024__요요": "요요",
@@ -1046,7 +1046,7 @@ export const ID_TO_KOREAN: Record<string, string> = {
   "c9029__소녀": "소녀: 라플라스",
   "c9029__왜소한소녀": "왜소한 소녀",
   "c9031__슈엔": "슈엔",
-  "c9031": "슈엔",
+  "c9031": "어린 슈엔",
   "c9031__어린슈엔": "어린 슈엔",
   "c9041__닥터마리아": "닥터 마리아",
   "c9041": "닥터 마리아",
@@ -1054,9 +1054,9 @@ export const ID_TO_KOREAN: Record<string, string> = {
   "c9045__세피": "세피",
   "c9045": "세피",
   "c255__엘리시온미케닉": "엘리시온 미케닉",
-  "c255": "엘리시온 미케닉",
+  "c255": "양산형 니케: White",
   "c910__관리자스윗조니": "관리자 스윗 조니",
-  "c910": "관리자 스윗 조니",
+  "c910": "스윗 조니",
   "c910__스윗조니": "스윗 조니",
   "c910_01__스윗조니ver214": "스윗 조니 Ver.2.14",
   "c910_01": "스윗 조니 Ver.2.14",
@@ -1065,7 +1065,7 @@ export const ID_TO_KOREAN: Record<string, string> = {
   "c913__소녀": "소녀",
   "c913": "소녀",
   "c916__신입지휘관": "신입 지휘관",
-  "c916": "신입 지휘관",
+  "c916": "남성 지휘관",
   "c920__콘실리에리": "콘실리에리",
   "c920": "콘실리에리",
   "c921__겐조": "겐조",
@@ -1098,7 +1098,7 @@ export const ID_TO_KOREAN: Record<string, string> = {
   "c946__루루": "루루",
   "c946": "루루",
   "c948__리스": "리스",
-  "c948": "리스",
+  "c948": "여성 시민 기본",
   "c952__클로이": "클로이",
   "c952": "클로이",
   "c960__소녀": "소녀: 프리시아",
@@ -1154,7 +1154,7 @@ export const ID_TO_KOREAN: Record<string, string> = {
   "c9026__에이미": "에이미",
   "c9026": "에이미",
   "c9028__루크": "루크",
-  "c9028": "루크",
+  "c9028": "호프",
   "c9028__호프": "호프",
   "c9034__펭군1호": "펭군 1호",
   "c9034": "펭군 1호",
@@ -1639,7 +1639,7 @@ export const ID_TO_SUBINFO: Record<string, string> = {
   "c9032__지엔": "MISSILIS · M.M.R. · NPC",
   "c9032": "MISSILIS · M.M.R. · NPC",
   "c8004__잉닝": "MISSILIS · 요재지이 · NPC",
-  "c8004": "MISSILIS · 요재지이 · NPC",
+  "c8004": "NPC",
   "c8005__화피": "MISSILIS · 요재지이 · NPC",
   "c8005": "MISSILIS · 요재지이 · NPC",
   "c8006__샤오메이": "MISSILIS · 요재지이 · NPC",
@@ -1915,7 +1915,7 @@ export const ID_TO_SUBINFO: Record<string, string> = {
   "c474__도로시": "PILGRIM · 갓데스 · NPC",
   "c474": "PILGRIM · 갓데스 · NPC",
   "c942__지휘관": "PILGRIM · 갓데스 · NPC",
-  "c942": "PILGRIM · 갓데스 · NPC",
+  "c942": "NPC",
   "c942_01__엔더슨": "PILGRIM · 갓데스 · NPC",
   "c942_01": "PILGRIM · 갓데스 · NPC",
   "c943__릴리바이스": "PILGRIM · 갓데스 · NPC",
@@ -2042,7 +2042,7 @@ export const ID_TO_SUBINFO: Record<string, string> = {
   "c563__바하무트": "HERETIC · 포비스트 · NPC",
   "c563": "HERETIC · 포비스트 · NPC",
   "c992__뷰티": "HERETIC · 포비스트 · NPC",
-  "c992": "HERETIC · 포비스트 · NPC",
+  "c992": "NPC",
   "c992__온리원": "HERETIC · 포비스트 · NPC",
   "c996__레비": "HERETIC · NPC",
   "c996": "HERETIC · NPC",
@@ -7676,7 +7676,7 @@ export const ID_TO_VARIANT: Record<string, CharacterVariantKind> = {
   "c113": "base",
   "c113_01": "skin",
   "c350": "base",
-  "c350_old": "skin",
+  "c350_old": "base",
   "c350_01": "skin",
   "c350_02": "skin",
   "c351": "base",
@@ -7741,7 +7741,7 @@ export const ID_TO_VARIANT: Record<string, CharacterVariantKind> = {
   "c300": "base",
   "c301": "base",
   "c306": "base",
-  "c994": "skin",
+  "c994": "base",
   "c450": "base",
   "c450_01": "skin",
   "c450_02": "skin",
@@ -7931,7 +7931,7 @@ export const ID_TO_VARIANT: Record<string, CharacterVariantKind> = {
   "c382": "base",
   "c382_01": "skin",
   "c902": "base",
-  "c902_01": "base",
+  "c902_01": "skin",
   "c9022": "base",
   "c600": "base",
   "c600_01": "skin",
@@ -8103,7 +8103,7 @@ export const ID_TO_VARIANT: Record<string, CharacterVariantKind> = {
   "c610": "base",
   "c904": "base",
   "c907": "base",
-  "c907_01": "skin",
+  "c907_01": "base",
   "c928": "base",
   "c961": "base",
   "c961_01": "base",
@@ -8134,8 +8134,8 @@ export const ID_TO_VARIANT: Record<string, CharacterVariantKind> = {
   "c941": "base",
   "c947": "base",
   "c960": "base",
-  "c965": "alt",
-  "c966": "alt",
+  "c965": "base",
+  "c966": "base",
   "c990": "base",
   "c998": "base",
   "c9001": "base",
@@ -8143,8 +8143,8 @@ export const ID_TO_VARIANT: Record<string, CharacterVariantKind> = {
   "c9003": "base",
   "c9008": "base",
   "c9013": "alt",
-  "c9020": "skin",
-  "c9020_01": "skin",
+  "c9020": "base",
+  "c9020_01": "base",
   "c9023": "base",
   "c9024": "base",
   "c9029": "base",
@@ -8275,7 +8275,6 @@ export const ID_TO_NPC: Record<string, boolean> = {
   "c8006": true,
   "c9004__벨벳": true,
   "c9004": true,
-  "c570_99": true,
   "c571__아크레인저레드": true,
   "c571": true,
   "c572__아크레인저블루": true,
@@ -9046,7 +9045,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "마스트: Old",
     "subInfo": "ELYSION · NPC",
     "manufacturer": "elysion",
-    "variantType": "skin",
+    "variantType": "base",
     "isNpc": true
   },
   {
@@ -9567,15 +9566,15 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "라피: RR-15436",
     "subInfo": "ELYSION · 리플레이스 · NPC",
     "manufacturer": "elysion",
-    "variantType": "skin",
+    "variantType": "base",
     "isNpc": true
   },
   {
     "id": "c994",
     "displayName": "양산형 니케: 라피",
     "subInfo": "ELYSION · 리플레이스 · NPC",
-    "manufacturer": "elysion",
-    "variantType": "skin",
+    "manufacturer": "npc",
+    "variantType": "base",
     "isNpc": true
   },
   {
@@ -9736,7 +9735,8 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "subInfo": "MISSILIS · 리콜&릴리즈",
     "color": "#8BDBFF",
     "manufacturer": "missilis",
-    "variantType": "alt"
+    "variantType": "alt",
+    "isNpc": true
   },
   {
     "id": "c150",
@@ -10770,8 +10770,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "subInfo": "TETRA · 여신전대 아크레인저 · NPC",
     "color": "#78EFFF",
     "manufacturer": "tetra",
-    "variantType": "base",
-    "isNpc": true
+    "variantType": "skin"
   },
   {
     "id": "c571",
@@ -11339,7 +11338,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c942_01",
     "displayName": "엔더슨",
     "subInfo": "PILGRIM · 갓데스 · NPC",
-    "manufacturer": "pilgrim",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -11707,7 +11706,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9009",
     "displayName": "니힐리스타",
     "subInfo": "PILGRIM · 헬레틱 · NPC",
-    "manufacturer": "pilgrim",
+    "manufacturer": "heretic",
     "variantType": "base",
     "isNpc": true
   },
@@ -11757,7 +11756,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c971",
     "displayName": "장화",
     "subInfo": "HERETIC · NPC",
-    "manufacturer": "heretic",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -11765,7 +11764,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c971_01",
     "displayName": "장화",
     "subInfo": "HERETIC · NPC",
-    "manufacturer": "heretic",
+    "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true
   },
@@ -12506,7 +12505,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "시프티: Old",
     "subInfo": "NPC",
     "manufacturer": "npc",
-    "variantType": "skin",
+    "variantType": "base",
     "isNpc": true
   },
   {
@@ -12624,7 +12623,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "파피용",
     "subInfo": "NPC",
     "color": "#F33388",
-    "manufacturer": "npc",
+    "manufacturer": "pilgrim",
     "variantType": "base",
     "isNpc": true
   },
@@ -12633,7 +12632,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "요한",
     "subInfo": "NPC · 인헤르트",
     "color": "#CFCEDC",
-    "manufacturer": "npc",
+    "manufacturer": "pilgrim",
     "variantType": "base",
     "isNpc": true
   },
@@ -12642,7 +12641,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "세실",
     "subInfo": "NPC",
     "color": "#A66EF6",
-    "manufacturer": "npc",
+    "manufacturer": "pilgrim",
     "variantType": "base",
     "isNpc": true
   },
@@ -12658,7 +12657,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c940",
     "displayName": "엘리시온 하퍼",
     "subInfo": "NPC",
-    "manufacturer": "npc",
+    "manufacturer": "elysion",
     "variantType": "base",
     "isNpc": true
   },
@@ -12666,7 +12665,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c940",
     "displayName": "E.H.",
     "subInfo": "NPC",
-    "manufacturer": "npc",
+    "manufacturer": "elysion",
     "variantType": "base",
     "isNpc": true
   },
@@ -12714,7 +12713,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c227",
     "displayName": "피노키오",
     "subInfo": "NPC · 파이오니아",
-    "manufacturer": "npc",
+    "manufacturer": "pilgrim",
     "variantType": "base",
     "isNpc": true
   },
@@ -12722,7 +12721,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c853",
     "displayName": "아담",
     "subInfo": "NPC",
-    "manufacturer": "npc",
+    "manufacturer": "abnormal",
     "variantType": "base",
     "isNpc": true
   },
@@ -12731,7 +12730,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "리안",
     "subInfo": "NPC",
     "color": "#BE1D47",
-    "manufacturer": "npc",
+    "manufacturer": "missilis",
     "variantType": "base",
     "isNpc": true
   },
@@ -12853,7 +12852,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9003",
     "displayName": "미세스 미스",
     "subInfo": "NPC",
-    "manufacturer": "npc",
+    "manufacturer": "tetra",
     "variantType": "base",
     "isNpc": true
   },
@@ -12862,7 +12861,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "displayName": "나유타",
     "subInfo": "NPC · 파이오니아",
     "color": "#C8CEE0",
-    "manufacturer": "npc",
+    "manufacturer": "pilgrim",
     "variantType": "base",
     "isNpc": true
   },
@@ -12879,8 +12878,8 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9020",
     "displayName": "프리시아: 프리티",
     "subInfo": "NPC",
-    "manufacturer": "npc",
-    "variantType": "skin",
+    "manufacturer": "tetra",
+    "variantType": "base",
     "isNpc": true
   },
   {
@@ -12895,7 +12894,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9023",
     "displayName": "한슨",
     "subInfo": "NPC",
-    "manufacturer": "npc",
+    "manufacturer": "tetra",
     "variantType": "base",
     "isNpc": true
   },
@@ -12903,7 +12902,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9024",
     "displayName": "요요",
     "subInfo": "NPC",
-    "manufacturer": "npc",
+    "manufacturer": "tetra",
     "variantType": "base",
     "isNpc": true
   },
@@ -12911,7 +12910,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9029",
     "displayName": "라플라스",
     "subInfo": "NPC",
-    "manufacturer": "npc",
+    "manufacturer": "missilis",
     "variantType": "base",
     "isNpc": true
   },
@@ -12935,7 +12934,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9031",
     "displayName": "슈엔",
     "subInfo": "NPC",
-    "manufacturer": "npc",
+    "manufacturer": "missilis",
     "variantType": "base",
     "isNpc": true
   },
@@ -12943,7 +12942,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9031",
     "displayName": "어린 슈엔",
     "subInfo": "NPC",
-    "manufacturer": "npc",
+    "manufacturer": "missilis",
     "variantType": "base",
     "isNpc": true
   },
@@ -13388,7 +13387,7 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c9014",
     "displayName": "검은 헬레틱",
     "subInfo": "NPC",
-    "manufacturer": "npc",
+    "manufacturer": "heretic",
     "variantType": "base",
     "isNpc": true
   },
@@ -13500,6 +13499,230 @@ export const MARKDOWN_CHARACTERS: MarkdownCharacterEntry[] = [
     "id": "c948",
     "displayName": "여성 시민 기본",
     "subInfo": "EXTRA · 기타",
+    "manufacturer": "npc",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c9020_01",
+    "displayName": "프리시아",
+    "subInfo": "NPC",
+    "manufacturer": "tetra",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c902_01",
+    "displayName": "머스탱: CN",
+    "subInfo": "NPC",
+    "manufacturer": "tetra",
+    "variantType": "skin",
+    "isNpc": true
+  },
+  {
+    "id": "c965",
+    "displayName": "홍련",
+    "subInfo": "NPC",
+    "manufacturer": "pilgrim",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c966",
+    "displayName": "라푼젤",
+    "subInfo": "NPC",
+    "manufacturer": "pilgrim",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c9013",
+    "displayName": "스노우 화이트",
+    "subInfo": "NPC",
+    "manufacturer": "pilgrim",
+    "variantType": "alt",
+    "isNpc": true
+  },
+  {
+    "id": "c909",
+    "displayName": "토커티브",
+    "subInfo": "NPC",
+    "manufacturer": "heretic",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c250",
+    "displayName": "양산형 니케: Red",
+    "subInfo": "NPC",
+    "manufacturer": "npc",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c251",
+    "displayName": "양산형 니케: Blue",
+    "subInfo": "NPC",
+    "manufacturer": "npc",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c252",
+    "displayName": "양산형 니케: Orange",
+    "subInfo": "NPC",
+    "manufacturer": "npc",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c253",
+    "displayName": "양산형 니케: Green",
+    "subInfo": "NPC",
+    "manufacturer": "npc",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c254",
+    "displayName": "양산형 니케: Purple",
+    "subInfo": "NPC",
+    "manufacturer": "npc",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c255",
+    "displayName": "양산형 니케: White",
+    "subInfo": "NPC",
+    "manufacturer": "npc",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c942",
+    "displayName": "엔더슨",
+    "subInfo": "NPC",
+    "manufacturer": "npc",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c911",
+    "displayName": "남성 시민",
+    "subInfo": "NPC",
+    "manufacturer": "npc",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c912",
+    "displayName": "여성 시민",
+    "subInfo": "NPC",
+    "manufacturer": "npc",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c916",
+    "displayName": "남성 지휘관",
+    "subInfo": "NPC",
+    "manufacturer": "npc",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c917",
+    "displayName": "여성 지휘관",
+    "subInfo": "NPC",
+    "manufacturer": "npc",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c918",
+    "displayName": "아우터림 주민 A",
+    "subInfo": "NPC",
+    "manufacturer": "npc",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c919",
+    "displayName": "아우터림 주민 B",
+    "subInfo": "NPC",
+    "manufacturer": "npc",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c923",
+    "displayName": "로열 남성",
+    "subInfo": "NPC",
+    "manufacturer": "npc",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c941",
+    "displayName": "마오",
+    "subInfo": "NPC",
+    "manufacturer": "npc",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c942",
+    "displayName": "지휘관: 갓데스",
+    "subInfo": "NPC",
+    "manufacturer": "npc",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c951",
+    "displayName": "남자 아이",
+    "subInfo": "NPC",
+    "manufacturer": "npc",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c967",
+    "displayName": "루미",
+    "subInfo": "NPC",
+    "manufacturer": "npc",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c968",
+    "displayName": "루아",
+    "subInfo": "NPC",
+    "manufacturer": "npc",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c969",
+    "displayName": "레나",
+    "subInfo": "NPC",
+    "manufacturer": "npc",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c974",
+    "displayName": "양산형 근접 전투 니케 A",
+    "subInfo": "NPC",
+    "manufacturer": "npc",
+    "variantType": "base",
+    "isNpc": true
+  },
+  {
+    "id": "c974_01",
+    "displayName": "양산형 근접 전투 니케 B",
+    "subInfo": "NPC",
     "manufacturer": "npc",
     "variantType": "base",
     "isNpc": true

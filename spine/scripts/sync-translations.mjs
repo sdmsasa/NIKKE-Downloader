@@ -190,7 +190,8 @@ function sanitizeName(str) {
 function getSourcePriority(sourceFile) {
   if (!sourceFile) return 0;
   const lower = sourceFile.toLowerCase();
-  // 엘리시온 > 미실리스 > 테트라 > 필그림 > 헬레틱 > 어브노멀 > NPC/기타(NPC/EXTRA/META)
+  // CHARACTERS_META.md 최우선 > 엘리시온 > 미실리스 > 테트라 > 필그림 > 헬레틱 > 어브노멀 > NPC/기타
+  if (lower === 'characters_meta.md') return 30;
   if (lower === 'elysion.md') return 20;
   if (lower === 'missilis.md') return 19;
   if (lower === 'tetra.md') return 18;
@@ -244,20 +245,21 @@ function run() {
     if (!idDistinctNames[lowerId]) idDistinctNames[lowerId] = new Set();
     if (sNew) idDistinctNames[lowerId].add(sNew);
 
+    const isHigherPriority = Boolean(existing && newPriority > existing.priority);
     const compositeKey = `${lowerId}__${sNew}`;
-    if (!idToKorean[compositeKey] || !isNpc) {
+    if (!idToKorean[compositeKey] || !isNpc || isHigherPriority) {
       idToKorean[compositeKey] = displayName;
     }
     if (subInfo && shouldUpdateSubInfo(idToSubInfo[compositeKey], subInfo, isNpc)) {
       idToSubInfo[compositeKey] = subInfo;
     }
-    if (hexColor && (!idToColor[compositeKey] || !isNpc)) {
+    if (hexColor && (!idToColor[compositeKey] || !isNpc || isHigherPriority)) {
       idToColor[compositeKey] = hexColor;
     }
-    if (shouldUpdateManufacturer(idToManufacturer[compositeKey], manufacturer)) {
+    if (isHigherPriority || shouldUpdateManufacturer(idToManufacturer[compositeKey], manufacturer)) {
       idToManufacturer[compositeKey] = manufacturer;
     }
-    if (idToNpc[compositeKey] === undefined || !isNpc) {
+    if (idToNpc[compositeKey] === undefined || !isNpc || isHigherPriority) {
       idToNpc[compositeKey] = Boolean(isNpc);
     }
 
@@ -271,13 +273,13 @@ function run() {
       if (subInfo && shouldUpdateSubInfo(idToSubInfo[lowerId], subInfo, isNpc)) {
         idToSubInfo[lowerId] = subInfo;
       }
-      if (hexColor && (!idToColor[lowerId] || !isNpc)) {
+      if (hexColor && (!idToColor[lowerId] || !isNpc || isHigherPriority)) {
         idToColor[lowerId] = hexColor;
       }
-      if (shouldUpdateManufacturer(idToManufacturer[lowerId], manufacturer)) {
+      if (isHigherPriority || shouldUpdateManufacturer(idToManufacturer[lowerId], manufacturer)) {
         idToManufacturer[lowerId] = manufacturer;
       }
-      if (idToNpc[lowerId] === undefined || !isNpc) {
+      if (idToNpc[lowerId] === undefined || !isNpc || isHigherPriority) {
         idToNpc[lowerId] = Boolean(isNpc);
       }
     } else if (newPriority > existing.priority) {
@@ -421,12 +423,30 @@ function run() {
 
         const variantType = getVariantKind(lowerId, cleanAlt, cleanSkin, isNpc);
         const isBase = !isNpc && variantType === 'base';
-        if (!idToVariant[lowerId] || !isNpc) {
-          idToVariant[lowerId] = variantType;
-        }
+        idToVariant[lowerId] = variantType;
 
         const subInfo = isNpc ? 'NPC' : undefined;
         upsertIdRecord(lowerId, charName, finalDisplayName, subInfo, '', currentManufacturer, 'CHARACTERS_META.md', isNpc);
+
+        // Register/update canonical Markdown character card entry (CHARACTERS_META.md has top priority)
+        const isExcludedMariaVariant = /^마리아-\d+$/.test((charName || '').trim());
+        if (charName && charName !== '-' && finalDisplayName && finalDisplayName !== '-' && !isExcludedMariaVariant) {
+          const mdKey = `${lowerId}__${sanitizeName(finalDisplayName)}`;
+          const mdPriority = getSourcePriority('CHARACTERS_META.md');
+          const existingMd = markdownCharMap.get(mdKey);
+          if (!existingMd || mdPriority >= existingMd.priority) {
+            markdownCharMap.set(mdKey, {
+              id: lowerId,
+              displayName: finalDisplayName,
+              subInfo: (existingMd && existingMd.subInfo && existingMd.subInfo !== 'NPC' ? existingMd.subInfo : subInfo) || undefined,
+              color: existingMd?.color || undefined,
+              manufacturer: currentManufacturer,
+              variantType,
+              isNpc: isNpc || undefined,
+              priority: mdPriority
+            });
+          }
+        }
 
         if (charName && charName !== '-') {
           const charLower = charName.toLowerCase();
@@ -436,7 +456,7 @@ function run() {
           if (subInfo && (!nameToSubInfo[charLower] || isBase)) {
             nameToSubInfo[charLower] = subInfo;
           }
-          if (shouldUpdateManufacturer(nameToManufacturer[charLower], currentManufacturer)) {
+          if (!nameToManufacturer[charLower] || isBase || shouldUpdateManufacturer(nameToManufacturer[charLower], currentManufacturer)) {
             nameToManufacturer[charLower] = currentManufacturer;
           }
         }
