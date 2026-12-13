@@ -217,10 +217,34 @@ export function App() {
     }, 3500);
   };
 
+  // Check if a newer deployed bundle exists (production only) and reload if updated
+  const checkForNewDeployment = async (): Promise<boolean> => {
+    if (import.meta.env.DEV) return false;
+    try {
+      const currentScript = document.querySelector('script[type="module"][src*="assets/"]')?.getAttribute('src');
+      if (!currentScript) return false;
+      const res = await fetch(`${window.location.pathname}?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) return false;
+      const html = await res.text();
+      const match = html.match(/<script[^>]+type="module"[^>]+src="([^"]*assets\/[^"]+)"/i);
+      const latestScript = match?.[1];
+      if (latestScript && latestScript !== currentScript) {
+        window.location.reload();
+        return true;
+      }
+    } catch {
+      // Ignore network/HTML check errors and continue with data refresh
+    }
+    return false;
+  };
+
   // Load / refresh data & restore saved directory handle
   const loadData = async (forceRefresh: boolean = false) => {
     if (forceRefresh) {
       setIsRefreshing(true);
+      if (await checkForNewDeployment()) {
+        return;
+      }
     } else if (!data) {
       setIsLoading(true);
     }

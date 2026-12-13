@@ -71,10 +71,21 @@ export function saveNKASDataToCache(data: FetchedData): void {
   }
 }
 
+export function clearNKASDataCache(): void {
+  try {
+    localStorage.removeItem(CACHE_KEY);
+  } catch {
+    // Ignore storage access errors
+  }
+}
+
 export async function fetchAllNKASData(
   forceRefresh: boolean = false,
   onBackgroundUpdate?: (fresh: FetchedData) => void
 ): Promise<FetchedData> {
+  if (forceRefresh) {
+    clearNKASDataCache();
+  }
   const cached = getCachedNKASData();
   // If cache exists and not forced, return cached data immediately and refresh with cache-bypass in background
   if (cached && !forceRefresh) {
@@ -96,7 +107,7 @@ export async function fetchAllNKASData(
 
 async function fetchFreshNKASData(forceRefresh: boolean = false): Promise<FetchedData> {
   const cacheBust = forceRefresh ? `?t=${Date.now()}` : '';
-  const fetchOptions: RequestInit = forceRefresh ? { cache: 'no-cache' } : {};
+  const fetchOptions: RequestInit = forceRefresh ? { cache: 'no-store' } : {};
 
   const [
     charsRes,
